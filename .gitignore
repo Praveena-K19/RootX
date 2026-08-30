@@ -1,0 +1,27 @@
+# Node dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Temporary / OS files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.zip
+DOWNLOAD_TO_DESKTOP.bat
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

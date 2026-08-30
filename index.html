@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RootX — Agricultural Root-Zone Intelligence & Autonomous Rover</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       SCREEN 0: MAIN LANDING PORTAL (FARMER & FIELD OFFICER ACCESS)
+       ==================================================================== -->
+  <div class="landing-screen-wrapper" id="screen-landing">
+    <div class="landing-brand-header">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <span style="font-size: 2rem;">🌱</span>
+        <span class="landing-brand-title" data-i18n="appName">ROOTX</span>
+      </div>
+      <div class="landing-brand-sub" data-i18n="appTagline">Root-Zone Field Intelligence</div>
+      <p style="font-size: 0.92rem; color: var(--text-secondary); margin-top: 8px; max-width: 540px; margin-left: auto; margin-right: auto;">
+        Advanced subterranean root health screening powered by 4-electrode bio-impedance sensing and autonomous field telemetry.
+      </p>
+
+      <!-- Language Selector on Landing Screen -->
+      <div style="margin-top: 16px; display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+        <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">🌐 மொழி / Language:</span>
+        <select class="form-select lang-selector-dropdown" style="border: none; background: transparent; font-weight: 600; cursor: pointer;" onchange="I18n.setLanguage(this.value)">
+          <option value="en">English (English)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="landing-box-card">
+      <div class="landing-heading-center">
+        <h2 data-i18n="welcomeTitle">Welcome to RootX</h2>
+        <p data-i18n="selectAccess">Select your portal to proceed</p>
+      </div>
+
+      <div class="role-cards-row">
+        <!-- Card 1: Farmer Portal -->
+        <div class="role-choice-card">
+          <div class="role-card-header">
+            <span class="role-icon">👨‍🌾</span>
+            <div>
+              <div class="role-title" data-i18n="farmerRole">FARMER PORTAL</div>
+              <div class="role-subtitle">Field Monitoring & Voice Assistance</div>
+            </div>
+          </div>
+          <ul class="role-features-list">
+            <li data-i18n="farmerDesc1">Monitor crop root health & soil moisture</li>
+            <li data-i18n="farmerDesc2">Identify thirsty or waterlogged plants instantly</li>
+            <li data-i18n="farmerDesc3">Receive voice alerts in your regional language</li>
+            <li data-i18n="farmerDesc4">View agronomic field survey reports</li>
+          </ul>
+          <button class="btn btn-primary btn-block btn-lg" id="btn-select-farmer" data-i18n="continueFarmer">
+            Enter Farmer Portal
+          </button>
+        </div>
+
+        <!-- Card 2: Field Officer Portal -->
+        <div class="role-choice-card">
+          <div class="role-card-header">
+            <span class="role-icon">🔬</span>
+            <div>
+              <div class="role-title" data-i18n="officerRole">FIELD OFFICER PORTAL</div>
+              <div class="role-subtitle">Rover Operations & Diagnostic Audits</div>
+            </div>
+          </div>
+          <ul class="role-features-list">
+            <li data-i18n="officerDesc1">Operate autonomous root inspection rover</li>
+            <li data-i18n="officerDesc2">Conduct 4-electrode bio-impedance scans</li>
+            <li data-i18n="officerDesc3">Analyze multi-field risk & hotspot telemetry</li>
+            <li data-i18n="officerDesc4">Generate and export agronomic audit reports</li>
+          </ul>
+          <button class="btn btn-primary btn-block btn-lg" id="btn-select-officer" data-i18n="continueOfficer">
+            Enter Field Officer Portal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MAIN APPLICATION SHELL (SIDEBAR + ACTIVE DASHBOARD SCREEN)
+       ==================================================================== -->
+  <div class="app-shell" id="app-shell" style="display: none;">
+    
+    <!-- Left Navigation Sidebar -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header" style="cursor: pointer;" onclick="AppRouter.switchRole()" title="Return to Main Portal">
+        <div class="sidebar-brand-name">🌱 ROOTX</div>
+        <div class="sidebar-brand-desc" data-i18n="appTagline">Root-Zone Intelligence</div>
+      </div>
+
+      <!-- Return to Main Portal Button -->
+      <div style="padding: 0 16px 10px 16px;">
+        <button class="btn btn-sm btn-outline btn-block" onclick="AppRouter.switchRole()" style="font-size: 0.78rem; font-weight: 600; justify-content: center;">
+          🏠 <span data-i18n="changeRole">Main Page / Switch Portal</span>
+        </button>
+      </div>
+
+      <!-- Language Selector in Sidebar -->
+      <div class="sidebar-lang-selector">
+        <div style="font-size: 0.72rem; color: var(--text-secondary); font-weight: 600; margin-bottom: 4px;">
+          🌐 Language / மொழி:
+        </div>
+        <select class="form-select lang-selector-dropdown" style="width: 100%; font-size: 0.8rem; padding: 4px 8px;" onchange="I18n.setLanguage(this.value)">
+          <option value="en">English (English)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="ml">മലയാളം (Malayalam)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="or">ଓଡ଼ିଆ (Odia)</option>
+        </select>
+      </div>
+
+      <!-- Navigation for FARMER PORTAL -->
+      <nav class="sidebar-nav-group" id="nav-farmer-group">
+        <button class="nav-link-btn active" data-screen="farmer-overview" onclick="AppRouter.navigate('farmer-overview')">
+          <span>🌱</span> <span data-i18n="overview">Overview</span>
+        </button>
+        <button class="nav-link-btn" data-screen="farmer-myfield" onclick="AppRouter.navigate('farmer-myfield')">
+          <span>🌾</span> <span data-i18n="myField">My Field</span>
+        </button>
+        <button class="nav-link-btn" data-screen="scan-history" onclick="AppRouter.navigate('scan-history')">
+          <span>📋</span> <span data-i18n="scanHistory">Scan History</span>
+        </button>
+        <button class="nav-link-btn" data-screen="field-reports" onclick="AppRouter.navigate('field-reports')">
+          <span>📄</span> <span data-i18n="fieldReports">Field Reports</span>
+        </button>
+        <button class="nav-link-btn" data-screen="farmer-alerts" onclick="AppRouter.navigate('farmer-alerts')">
+          <span>🔔</span> <span data-i18n="alerts">Alerts</span>
+        </button>
+        <button class="nav-link-btn" data-screen="settings" onclick="AppRouter.navigate('settings')">
+          <span>⚙️</span> <span data-i18n="settings">Language & Settings</span>
+        </button>
+        
+        <!-- Voice Assistant Link in Sidebar -->
+        <button class="nav-link-btn" style="color: #0284C7; font-weight: 700; background: #F0F9FF; margin-top: 8px;" onclick="VoiceAssistant.openVoiceModal()">
+          <span>🎙️</span> <span data-i18n="voiceAssistantBtn">Voice Assistant</span>
+        </button>
+      </nav>
+
+      <!-- Navigation for FIELD OFFICER / ROVER OPERATOR PORTAL -->
+      <nav class="sidebar-nav-group" id="nav-officer-group" style="display: none;">
+        <button class="nav-link-btn active" data-screen="officer-overview" onclick="AppRouter.navigate('officer-overview')">
+          <span>📊</span> Overview
+        </button>
+        <button class="nav-link-btn" data-screen="officer-fields" onclick="AppRouter.navigate('officer-fields')">
+          <span>🌾</span> Fields
+        </button>
+        <button class="nav-link-btn" data-screen="officer-rover" onclick="AppRouter.navigate('officer-rover')">
+          <span>🚜</span> Rover Operation
+        </button>
+        <button class="nav-link-btn" data-screen="scan-history" onclick="AppRouter.navigate('scan-history')">
+          <span>📋</span> Scan History
+        </button>
+        <button class="nav-link-btn" data-screen="officer-hotspots" onclick="AppRouter.navigate('officer-hotspots')">
+          <span>🚨</span> Hotspots
+        </button>
+        <button class="nav-link-btn" data-screen="field-reports" onclick="AppRouter.navigate('field-reports')">
+          <span>📄</span> Field Reports
+        </button>
+        <button class="nav-link-btn" data-screen="devices" onclick="AppRouter.navigate('devices')">
+          <span>⚙️</span> Devices
+        </button>
+        <button class="nav-link-btn" data-screen="settings" onclick="AppRouter.navigate('settings')">
+          <span>🔧</span> Settings
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-foot">
+        <div class="connection-status">
+          <span class="status-dot"></span>
+          <span data-i18n="roverConnected">Rover Connected</span>
+        </div>
+        <div class="sync-time" data-i18n="lastSync">Last sync: Just now</div>
+
+        <div class="user-profile-box">
+          <div>
+            <div style="font-size: 0.7rem; color: var(--text-secondary);">Active Portal</div>
+            <div class="user-role-label" id="sidebar-role-title">Farmer</div>
+          </div>
+          <button class="btn-link-role" id="btn-change-role" data-i18n="changeRole" onclick="AppRouter.switchRole()">Main Page</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Screens View Area -->
+    <main class="main-screen-container">
+      
+      <!-- Top Navigation Header -->
+      <header class="app-top-header print-hide">
+        <div class="app-top-left" style="gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 8px; cursor: pointer;" onclick="AppRouter.switchRole()" title="Return to Main Portal">
+            <span style="font-size: 1.3rem;">🌱</span>
+            <strong style="color: var(--primary-green); font-size: 1.1rem; letter-spacing: -0.3px;" data-i18n="appName">ROOTX</strong>
+            <span class="role-badge-pill" id="header-role-pill">Farmer Portal</span>
+          </div>
+
+          <!-- Top Navigation Tabs -->
+          <nav style="display: flex; align-items: center; gap: 6px; margin-left: 12px; flex-wrap: wrap;">
+            <button class="btn btn-sm btn-outline" onclick="AppRouter.switchRole()" style="font-size: 0.78rem; padding: 4px 10px; font-weight: 600;">
+              🏠 <span data-i18n="changeRole">Main Page</span>
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="AppRouter.navigate('farmer-overview')" style="font-size: 0.78rem; padding: 4px 10px;">
+              🌱 <span data-i18n="overview">Overview</span>
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="AppRouter.navigate('farmer-myfield')" style="font-size: 0.78rem; padding: 4px 10px;">
+              🌾 <span data-i18n="myField">My Field</span>
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="AppRouter.navigate('scan-history')" style="font-size: 0.78rem; padding: 4px 10px;">
+              📋 <span data-i18n="scanHistory">Scans</span>
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="AppRouter.navigate('field-reports')" style="font-size: 0.78rem; padding: 4px 10px;">
+              📄 <span data-i18n="fieldReports">Reports</span>
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="AppRouter.navigate('settings')" style="font-size: 0.78rem; padding: 4px 10px;">
+              ⚙️ <span data-i18n="settings">Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="app-top-right">
+          <button class="btn btn-voice btn-sm" onclick="VoiceAssistant.openVoiceModal()">
+            🎙️ <span data-i18n="voiceAssistantBtn">Voice Assistant</span>
+          </button>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="font-size: 0.85rem;">🌐</span>
+            <select class="form-select lang-selector-dropdown" style="font-size: 0.8rem; padding: 4px 8px;" onchange="I18n.setLanguage(this.value)">
+              <option value="en">English (English)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="ml">മലയാളം (Malayalam)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="or">ଓଡ଼ିଆ (Odia)</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <div class="screen-inner-pad">
+
+        <!-- ============================================================
+             SCREEN 1: FARMER OVERVIEW
+             ============================================================ -->
+        <section class="screen-view active" id="screen-farmer-overview">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;" data-i18n="goodMorning">Good morning</div>
+              <h1 data-i18n="myField">My Field</h1>
+              <p data-i18n="fieldOverviewSub">Root-zone monitoring and field health overview</p>
+            </div>
+            <div class="screen-actions-wrap">
+              <button class="btn btn-voice" onclick="VoiceAssistant.openVoiceModal()">
+                🎙️ <span data-i18n="voiceAssistantBtn">Voice Assistant</span>
+              </button>
+              <button class="btn btn-outline" onclick="AppRouter.navigate('farmer-myfield')">
+                <span data-i18n="viewFullGrid">View Full Grid</span> &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Summary Metric Cards -->
+          <div class="summary-cards-row">
+            <div class="metric-summary-card">
+              <div class="metric-card-label" data-i18n="plantsSurveyed">Plants Surveyed</div>
+              <div class="metric-card-val" id="farmer-stat-total">20</div>
+              <div class="metric-card-note">Monitored Locations</div>
+            </div>
+            <div class="metric-summary-card">
+              <div class="metric-card-label text-green" data-i18n="healthy">Healthy</div>
+              <div class="metric-card-val text-green" id="farmer-stat-healthy">14</div>
+              <div class="metric-card-note">Nominal Bio-Impedance</div>
+            </div>
+            <div class="metric-summary-card">
+              <div class="metric-card-label text-watch" data-i18n="needsReview">Needs Review</div>
+              <div class="metric-card-val text-watch" id="farmer-stat-watch">4</div>
+              <div class="metric-card-note">Moderate Moisture / Watch</div>
+            </div>
+            <div class="metric-summary-card">
+              <div class="metric-card-label text-high" data-i18n="highRisk">High Risk</div>
+              <div class="metric-card-val text-high" id="farmer-stat-high">2</div>
+              <div class="metric-card-note">Root-Zone Signature Alert</div>
+            </div>
+          </div>
+
+          <!-- Field Map Summary Card -->
+          <div class="white-panel">
+            <div class="panel-head-line">
+              <div>
+                <div class="panel-head-title" data-i18n="myField">Field Status Map</div>
+                <div class="panel-head-sub" data-i18n="monitoredLocations">20 monitored locations · 4 rows × 5 plants</div>
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="AppRouter.navigate('farmer-myfield')">
+                <span data-i18n="inspectPlants">Inspect Plants</span>
+              </button>
+            </div>
+            <div id="field-grid-mount-overview"></div>
+          </div>
+
+          <!-- Latest Alert Card -->
+          <div class="white-panel" id="farmer-overview-alert-card">
+            <div class="panel-head-line" style="margin-bottom: 8px; padding-bottom: 6px;">
+              <div class="panel-head-title" style="font-size: 0.95rem; color: var(--status-high);">
+                🚨 <span data-i18n="latestAlert">Latest Risk Alert</span>
+              </div>
+              <button class="btn btn-sm btn-outline" onclick="AppRouter.navigate('farmer-alerts')">
+                View All Alerts &rarr;
+              </button>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-main); margin-bottom: 4px;" id="farmer-latest-alert-text">
+              High-risk root-zone signature identified at <strong>Plant 13</strong>. Soil moisture is 88% with depressed bio-impedance (610 Ω).
+            </p>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">
+              Recommended Action: Modulate drip line watering in Zone 3 and perform physical root collar check.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 2: MY FIELD (FULL 4x5 GRID INSPECTION)
+             ============================================================ -->
+        <section class="screen-view" id="screen-farmer-myfield">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1 data-i18n="myField">My Field</h1>
+              <p data-i18n="monitoredLocations">20 monitored locations · 4 rows × 5 plants</p>
+            </div>
+            <div class="screen-actions-wrap">
+              <label for="farmer-field-select" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Plot / Field:</label>
+              <select id="farmer-field-select" class="form-select" onchange="loadDemoScenario(this.value)">
+                <option value="tomatoes">Field 04 - Heirloom Tomato Block (Hotspot at P13 - Root Rot)</option>
+                <option value="strawberries">Field 07 - Strawberry Bed (Dry plants at P19 & P20 - Needs Water)</option>
+                <option value="peppers">Field 02 - Bell Pepper Nursery (Nominal / Healthy)</option>
+              </select>
+              <button class="btn btn-voice" onclick="VoiceAssistant.openVoiceModal()">
+                🎙️ <span data-i18n="voiceAssistantBtn">Voice Assistant</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="white-panel">
+            <div id="field-grid-mount-myfield"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 3: SCAN HISTORY
+             ============================================================ -->
+        <section class="screen-view" id="screen-scan-history">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1 data-i18n="scanHistory">Scan History</h1>
+              <p>Previous field surveys and root-zone monitoring results</p>
+            </div>
+          </div>
+
+          <div class="white-panel">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Survey ID</th>
+                    <th>Date</th>
+                    <th>Field / Crop</th>
+                    <th>Plants</th>
+                    <th>Healthy</th>
+                    <th>Watch</th>
+                    <th>High Risk</th>
+                    <th>Max Risk</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="scan-history-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 4: FIELD REPORTS
+             ============================================================ -->
+        <section class="screen-view" id="screen-field-reports">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1 data-i18n="fieldReports">Field Reports</h1>
+              <p>Saved field surveys and formal agronomic reports</p>
+            </div>
+            <div class="screen-actions-wrap print-hide">
+              <button class="btn btn-primary" onclick="ReportGenerator.printReport()">
+                🖨️ Print Report
+              </button>
+              <button class="btn btn-outline" onclick="ReportGenerator.exportJSON()">
+                📥 Save Report (JSON)
+              </button>
+            </div>
+          </div>
+
+          <!-- Report Document Mount Point -->
+          <div id="field-report-mount"></div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 5: FARMER ALERTS
+             ============================================================ -->
+        <section class="screen-view" id="screen-farmer-alerts">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1 data-i18n="alerts">Field Alerts</h1>
+              <p>Active root-zone risk & moisture alerts</p>
+            </div>
+          </div>
+
+          <div class="white-panel" style="display: flex; flex-direction: column; gap: 16px;" id="alerts-container-list">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 6: OFFICER OVERVIEW
+             ============================================================ -->
+        <section class="screen-view" id="screen-officer-overview">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1>Field Monitoring Overview</h1>
+              <p>Agronomic surveillance across monitored agricultural plots</p>
+            </div>
+            <div class="screen-actions-wrap">
+              <button class="btn btn-primary" onclick="AppRouter.navigate('officer-rover')">
+                🚜 Rover Operations &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Metric Cards -->
+          <div class="summary-cards-row">
+            <div class="metric-summary-card">
+              <div class="metric-card-label">Fields Monitored</div>
+              <div class="metric-card-val">3</div>
+              <div class="metric-card-note">Active Plots</div>
+            </div>
+            <div class="metric-summary-card">
+              <div class="metric-card-label">Plants Scanned</div>
+              <div class="metric-card-val" id="officer-stat-total">20</div>
+              <div class="metric-card-note">Current Survey</div>
+            </div>
+            <div class="metric-summary-card">
+              <div class="metric-card-label text-green">Healthy</div>
+              <div class="metric-card-val text-green" id="officer-stat-healthy">14</div>
+              <div class="metric-card-note">Nominal Bio-Impedance</div>
+            </div>
+            <div class="metric-summary-card">
+              <div class="metric-card-label text-watch">Watch</div>
+              <div class="metric-card-val text-watch" id="officer-stat-watch">4</div>
+              <div class="metric-card-note">Moderate Moisture</div>
+            </div>
+            <div class="metric-summary-card">
+              <div class="metric-card-label text-high">High Risk</div>
+              <div class="metric-card-val text-high" id="officer-stat-high">2</div>
+              <div class="metric-card-note">Abnormal Signature</div>
+            </div>
+          </div>
+
+          <!-- Rover Status Overview Card -->
+          <div class="white-panel">
+            <div class="panel-head-line">
+              <div class="panel-head-title">RootX Rover Connection Status</div>
+              <span class="status-badge healthy">Connected</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">IP ADDRESS</div>
+                <div class="font-mono font-bold" style="font-size: 1rem;">192.168.1.142</div>
+              </div>
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">BATTERY</div>
+                <div class="font-mono font-bold text-green" style="font-size: 1rem;">12.4 V (94%)</div>
+              </div>
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">WI-FI SIGNAL</div>
+                <div class="font-mono font-bold" style="font-size: 1rem;">-58 dBm (Strong)</div>
+              </div>
+              <div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary);">FORCE SAFETY GUARD</div>
+                <div class="font-mono font-bold text-green" style="font-size: 1rem;">Armed (&lt; 10 N)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Latest Scan Summary Card -->
+          <div class="white-panel">
+            <div class="panel-head-line">
+              <div class="panel-head-title">Latest Completed Survey Summary</div>
+              <button class="btn btn-sm btn-outline" onclick="AppRouter.navigate('field-reports')">
+                View Full Audit Report
+              </button>
+            </div>
+            <div style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
+              <strong>Field 04 — Heirloom Tomato Block:</strong> 20 plants screened via 4-electrode bio-impedance sensing. 
+              Identified 1 primary root-zone signature anomaly at Plant 13 with neighbor spread watch on P12 and P14.
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 7: OFFICER FIELDS
+             ============================================================ -->
+        <section class="screen-view" id="screen-officer-fields">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1>Monitored Field Plots</h1>
+              <p>Select and review assigned agricultural plots</p>
+            </div>
+            <div class="screen-actions-wrap">
+              <label for="officer-field-select" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Select Plot:</label>
+              <select id="officer-field-select" class="form-select">
+                <option value="tomatoes">Field 04 - Heirloom Tomato Block (Hotspot at P13)</option>
+                <option value="peppers">Field 02 - Bell Pepper Greenhouse (Nominal)</option>
+                <option value="strawberries">Field 07 - Strawberry Bed (Desiccation at P19-P20)</option>
+                <option value="random">Randomized Trial Plot</option>
+              </select>
+              <button class="btn btn-outline" id="btn-toggle-heatmap">
+                🔥 Risk Heatmap Layer
+              </button>
+            </div>
+          </div>
+
+          <div class="white-panel">
+            <div id="field-grid-mount-officer"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 8: ROVER OPERATION (OFFICER ONLY)
+             ============================================================ -->
+        <section class="screen-view" id="screen-officer-rover">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1>Rover Operation & Probing</h1>
+              <p>Autonomous rover mission controls and real-time probe telemetry</p>
+            </div>
+          </div>
+
+          <!-- Probe Obstruction Warning Banner -->
+          <div class="probe-obstruction-alert" id="probe-obstruction-banner">
+            <strong>⚠️ PROBE RESISTANCE ALERT:</strong> Penetration resistance force exceeded 9.5 N. 
+            Actuator safety cutoff engaged to protect woody root collar.
+            <div style="margin-top: 8px; display: flex; gap: 8px;">
+              <button class="btn btn-sm btn-danger" onclick="RoverController.stopScan()">Stop</button>
+              <button class="btn btn-sm btn-outline" onclick="RoverController.returnToDock()">Retract Probe</button>
+            </div>
+          </div>
+
+          <div class="rover-control-grid">
+            <!-- Left: Hero Rover Controls -->
+            <div class="rover-hero-card">
+              <div class="panel-head-line" style="margin-bottom: 0; padding-bottom: 8px;">
+                <div class="panel-head-title">RootX Rover (ESP32-4WD)</div>
+                <span class="status-badge healthy">Connected</span>
+              </div>
+
+              <div class="rover-status-strip">
+                <div><strong>Connection:</strong> Online</div>
+                <div><strong>Battery:</strong> <span class="text-green font-bold">12.4V (Nominal)</span></div>
+                <div><strong>Current Field:</strong> Field 04</div>
+              </div>
+
+              <button class="btn btn-primary btn-lg btn-block" id="btn-start-field-scan">
+                🚀 START AUTONOMOUS SCAN
+              </button>
+
+              <div class="rover-action-bar">
+                <button class="btn btn-outline" style="flex: 1;" id="btn-pause-scan">
+                  ⏸️ Pause
+                </button>
+                <button class="btn btn-outline" style="flex: 1;" id="btn-stop-dock">
+                  🏠 Return to Base
+                </button>
+              </div>
+
+              <div style="margin-top: 8px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 6px;">
+                  <span id="rover-scan-step-label">Ready to scan</span>
+                  <span class="font-mono font-bold" id="rover-scan-progress-pct">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="rover-scan-progress-bar"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Live Sensor Telemetry & Vertical Probe Depth Gauge -->
+            <div class="rover-hero-card">
+              <div class="panel-head-line" style="margin-bottom: 0; padding-bottom: 8px;">
+                <div class="panel-head-title">Live Sensor Telemetry</div>
+                <span class="status-badge healthy font-mono" id="rover-active-plant-badge">P1</span>
+              </div>
+
+              <!-- Vertical Insertion Depth Meter -->
+              <div class="probe-indicator-container">
+                <div class="probe-meter-tube">
+                  <div class="probe-meter-needle" id="officer-probe-needle"></div>
+                </div>
+                <div class="probe-meter-info">
+                  <div style="font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase;">Probe Insertion Depth</div>
+                  <div class="font-mono font-bold" style="font-size: 1.3rem;" id="officer-probe-depth-val">0 mm</div>
+                  <div style="font-size: 0.78rem; color: var(--text-secondary);" id="officer-probe-force-val">Probe Force: 0.0 N (Safe)</div>
+                </div>
+              </div>
+
+              <!-- Live Sensor Grid -->
+              <div class="sensor-grid-3x2">
+                <div class="sensor-box">
+                  <div class="s-label">Impedance</div>
+                  <div class="s-val font-mono" id="live-sensor-impedance">1240 Ω</div>
+                </div>
+                <div class="sensor-box">
+                  <div class="s-label">Moisture</div>
+                  <div class="s-val font-mono" id="live-sensor-moisture">62%</div>
+                </div>
+                <div class="sensor-box">
+                  <div class="s-label">EC</div>
+                  <div class="s-val font-mono" id="live-sensor-ec">1.25 mS/cm</div>
+                </div>
+                <div class="sensor-box">
+                  <div class="s-label">Soil Temp</div>
+                  <div class="s-val font-mono" id="live-sensor-temp">23.2°C</div>
+                </div>
+                <div class="sensor-box">
+                  <div class="s-label">Humidity</div>
+                  <div class="s-val font-mono" id="live-sensor-humidity">61%</div>
+                </div>
+                <div class="sensor-box">
+                  <div class="s-label">Confidence</div>
+                  <div class="s-val font-mono font-bold text-green">94%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 9: OFFICER HOTSPOTS
+             ============================================================ -->
+        <section class="screen-view" id="screen-officer-hotspots">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1>Priority Risk Hotspots</h1>
+              <p>Locations flagged for agronomic review and physical root inspection</p>
+            </div>
+          </div>
+
+          <div class="white-panel">
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Plant ID</th>
+                    <th>Location</th>
+                    <th>Bio-Impedance</th>
+                    <th>Moisture</th>
+                    <th>Root Risk</th>
+                    <th>Confidence</th>
+                    <th>Health Status</th>
+                    <th>Recommended Action</th>
+                  </tr>
+                </thead>
+                <tbody id="hotspots-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 10: DEVICES (OFFICER)
+             ============================================================ -->
+        <section class="screen-view" id="screen-devices">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1>Device Diagnostics</h1>
+              <p>RootX Rover and connected sensor hardware status</p>
+            </div>
+          </div>
+
+          <div class="white-panel" style="margin-bottom: 24px;">
+            <div class="panel-head-line">
+              <div class="panel-head-title">RootX Autonomous Rover</div>
+              <span class="status-badge healthy">Connected & Online</span>
+            </div>
+            <div style="font-size: 0.88rem; color: var(--text-secondary);">
+              Microcontroller: <strong>ESP32 DevKit V1</strong> · Firmware: <strong>v4.0.0-PRO</strong> · Last synchronization: <strong>Just now</strong>
+            </div>
+          </div>
+
+          <div class="white-panel">
+            <div class="panel-head-line">
+              <div class="panel-head-title">Connected Sensor Modules</div>
+            </div>
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sensor Module</th>
+                    <th>Measurement Metric</th>
+                    <th>Hardware Pin / Interface</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Moisture Sensor</strong></td>
+                    <td>Capacitive Soil Volumetric Water Content</td>
+                    <td class="font-mono">ADS1115 (Channel A2)</td>
+                    <td><span class="status-badge healthy">Online</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bio-Impedance Probe</strong></td>
+                    <td>4-Electrode Rhizosphere Bio-Impedance ($\Omega$)</td>
+                    <td class="font-mono">ADS1115 (A0 - A1 Differential)</td>
+                    <td><span class="status-badge healthy">Online</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>ADS1115 ADC</strong></td>
+                    <td>16-Bit High Precision Analog Front-End</td>
+                    <td class="font-mono">I2C (SDA 21, SCL 22)</td>
+                    <td><span class="status-badge healthy">Online</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>DHT22</strong></td>
+                    <td>Micro-Climate Temperature & Humidity</td>
+                    <td class="font-mono">GPIO 4 (1-Wire)</td>
+                    <td><span class="status-badge healthy">Online</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Load Cell</strong></td>
+                    <td>HX711 Mechanical Penetration Force Guard (N)</td>
+                    <td class="font-mono">GPIO 18 / 19</td>
+                    <td><span class="status-badge healthy">Online</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             SCREEN 11: SETTINGS
+             ============================================================ -->
+        <section class="screen-view" id="screen-settings">
+          <div class="screen-header-block">
+            <div class="screen-header-title">
+              <h1 data-i18n="languageSettingsTitle">Language & Voice Preferences</h1>
+              <p data-i18n="languageSettingsSub">Choose your primary regional language and adjust voice assistant settings</p>
+            </div>
+            <div class="screen-actions-wrap">
+              <button class="btn btn-voice" onclick="VoiceAssistant.openVoiceModal()">
+                🎙️ <span data-i18n="voiceAssistantBtn">Voice Assistant</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Section 1: Regional Languages Grid -->
+          <div class="white-panel" style="margin-bottom: 20px;">
+            <div class="panel-head-line" style="margin-bottom: 8px; padding-bottom: 8px;">
+              <div>
+                <div class="panel-head-title" style="font-size: 1.05rem;">🌐 Select Regional Language (இந்திய மொழிகள்)</div>
+                <div class="panel-head-sub">Click any language card to switch the entire application interface and voice assistant</div>
+              </div>
+            </div>
+
+            <div class="lang-cards-grid" id="settings-lang-grid">
+              <!-- Tamil -->
+              <div class="lang-card-choice" data-lang="ta" onclick="I18n.setLanguage('ta')">
+                <div class="lang-native-title">தமிழ் <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Tamil</div>
+                <div class="lang-region-tag">Tamil Nadu, Puducherry</div>
+              </div>
+
+              <!-- Hindi -->
+              <div class="lang-card-choice" data-lang="hi" onclick="I18n.setLanguage('hi')">
+                <div class="lang-native-title">हिन्दी <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Hindi</div>
+                <div class="lang-region-tag">North & Central India</div>
+              </div>
+
+              <!-- Telugu -->
+              <div class="lang-card-choice" data-lang="te" onclick="I18n.setLanguage('te')">
+                <div class="lang-native-title">తెలుగు <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Telugu</div>
+                <div class="lang-region-tag">Andhra Pradesh, Telangana</div>
+              </div>
+
+              <!-- Kannada -->
+              <div class="lang-card-choice" data-lang="kn" onclick="I18n.setLanguage('kn')">
+                <div class="lang-native-title">ಕನ್ನಡ <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Kannada</div>
+                <div class="lang-region-tag">Karnataka</div>
+              </div>
+
+              <!-- Malayalam -->
+              <div class="lang-card-choice" data-lang="ml" onclick="I18n.setLanguage('ml')">
+                <div class="lang-native-title">മലയാളം <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Malayalam</div>
+                <div class="lang-region-tag">Kerala</div>
+              </div>
+
+              <!-- Marathi -->
+              <div class="lang-card-choice" data-lang="mr" onclick="I18n.setLanguage('mr')">
+                <div class="lang-native-title">मराठी <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Marathi</div>
+                <div class="lang-region-tag">Maharashtra</div>
+              </div>
+
+              <!-- Bengali -->
+              <div class="lang-card-choice" data-lang="bn" onclick="I18n.setLanguage('bn')">
+                <div class="lang-native-title">বাংলা <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Bengali</div>
+                <div class="lang-region-tag">West Bengal, Tripura</div>
+              </div>
+
+              <!-- Gujarati -->
+              <div class="lang-card-choice" data-lang="gu" onclick="I18n.setLanguage('gu')">
+                <div class="lang-native-title">ગુજરાતી <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Gujarati</div>
+                <div class="lang-region-tag">Gujarat</div>
+              </div>
+
+              <!-- Punjabi -->
+              <div class="lang-card-choice" data-lang="pa" onclick="I18n.setLanguage('pa')">
+                <div class="lang-native-title">ਪੰਜਾਬੀ <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Punjabi</div>
+                <div class="lang-region-tag">Punjab</div>
+              </div>
+
+              <!-- Odia -->
+              <div class="lang-card-choice" data-lang="or" onclick="I18n.setLanguage('or')">
+                <div class="lang-native-title">ଓଡ଼ିଆ <span>🇮🇳</span></div>
+                <div class="lang-eng-sub">Odia</div>
+                <div class="lang-region-tag">Odisha</div>
+              </div>
+
+              <!-- English -->
+              <div class="lang-card-choice" data-lang="en" onclick="I18n.setLanguage('en')">
+                <div class="lang-native-title">English <span>🌐</span></div>
+                <div class="lang-eng-sub">English (Indian Accent)</div>
+                <div class="lang-region-tag">Pan-India Standard</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Voice Assistant Audio Tuning -->
+          <div class="white-panel" style="margin-bottom: 20px;">
+            <div class="panel-head-line" style="margin-bottom: 8px; padding-bottom: 8px;">
+              <div class="panel-head-title" style="font-size: 1.05rem;">🎙️ Voice Assistant & Speech Audio</div>
+            </div>
+
+            <div class="voice-settings-box">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <strong style="font-size: 0.95rem; color: var(--text-main);">Speech Synthesis Output (TTS):</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary);">Plays spoken diagnoses and alerts aloud in your chosen language</div>
+                </div>
+                <button class="btn btn-primary btn-sm" id="btn-test-voice-output" onclick="testVoiceOutput()">
+                  🔊 <span data-i18n="testVoiceBtn">Test Voice Output</span>
+                </button>
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 8px;">
+                <div>
+                  <label style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; display: block;">
+                    Speaking Speed:
+                  </label>
+                  <select class="form-select" id="select-speech-rate" style="width: 100%;" onchange="VoiceAssistant.setVoiceRate(parseFloat(this.value))">
+                    <option value="0.8">Slow (0.8x)</option>
+                    <option value="0.95" selected>Normal (1.0x)</option>
+                    <option value="1.15">Fast (1.15x)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label style="font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; display: block;">
+                    Active Speech Recognition Dialect Code:
+                  </label>
+                  <input type="text" class="form-select" id="active-speech-code-display" value="ta-IN (Tamil India)" readonly />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Network & System Preferences -->
+          <div class="white-panel">
+            <div class="panel-head-line" style="margin-bottom: 8px; padding-bottom: 8px;">
+              <div class="panel-head-title" style="font-size: 1.05rem;">⚙️ Rover Network & System Preferences</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 14px; max-width: 600px;">
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Backend Telemetry API Endpoint:</label>
+                <input type="text" class="form-select" style="width: 100%; margin-top: 4px;" value="/api/rover/telemetry" readonly />
+              </div>
+              <div>
+                <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Rover Field Wi-Fi SSID:</label>
+                <input type="text" class="form-select" style="width: 100%; margin-top: 4px;" value="ROOTX_FIELD_WIFI" readonly />
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 6px;">
+                <button class="btn btn-outline" onclick="AppRouter.switchRole()">
+                  🔄 <span data-i18n="changeRole">Switch Active Portal</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       PLANT DETAIL INSPECTION MODAL
+       ==================================================================== -->
+  <div class="modal-backdrop" id="plant-detail-modal">
+    <div class="modal-content-card">
+      <div class="modal-top">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <h3 id="modal-plant-title">Plant 13 — Diagnostic Inspection</h3>
+          <span id="modal-plant-badge" class="status-badge high">High Risk</span>
+        </div>
+        <button class="close-x" id="close-plant-modal">&times;</button>
+      </div>
+
+      <div class="modal-body-pad">
+        <div class="sensor-grid-3x2">
+          <div class="sensor-box">
+            <div class="s-label" data-i18n="impedance">Root Impedance</div>
+            <div class="s-val font-mono" id="modal-val-impedance">610 Ω</div>
+          </div>
+          <div class="sensor-box">
+            <div class="s-label" data-i18n="moisture">Soil Moisture</div>
+            <div class="s-val font-mono" id="modal-val-moisture">88%</div>
+          </div>
+          <div class="sensor-box">
+            <div class="s-label" data-i18n="ec">Rhizosphere EC</div>
+            <div class="s-val font-mono" id="modal-val-ec">2.8 mS/cm</div>
+          </div>
+          <div class="sensor-box">
+            <div class="s-label" data-i18n="soilTemp">Soil Temperature</div>
+            <div class="s-val font-mono" id="modal-val-temp">25.8°C</div>
+          </div>
+          <div class="sensor-box">
+            <div class="s-label" data-i18n="humidity">Ambient Humidity</div>
+            <div class="s-val font-mono" id="modal-val-humidity">76%</div>
+          </div>
+          <div class="sensor-box">
+            <div class="s-label" data-i18n="highRisk">Root Risk Score</div>
+            <div class="s-val font-mono font-bold text-high" id="modal-val-risk">92%</div>
+          </div>
+        </div>
+
+        <div class="diagnosis-banner" id="modal-diag-banner">
+          <strong>Root-Zone Signature:</strong>
+          <span id="modal-val-diagnosis">Analyzing root signature...</span>
+        </div>
+
+        <div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px;">
+            Recommended Action:
+          </div>
+          <ul id="modal-rec-list" style="padding-left: 20px; font-size: 0.88rem; color: var(--text-main); display: flex; flex-direction: column; gap: 4px;">
+            <!-- Populated dynamically -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn btn-outline" onclick="document.getElementById('plant-detail-modal').classList.remove('open')">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-box"></div>
+
+  <!-- Client Application Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/voice-assistant.js"></script>
+  <script src="js/risk-engine.js"></script>
+  <script src="js/field-map.js"></script>
+  <script src="js/rover-controller.js"></script>
+  <script src="js/history-manager.js"></script>
+  <script src="js/report-generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

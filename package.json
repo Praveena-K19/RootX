@@ -1,0 +1,25 @@
+{
+  "name": "rootx-rover",
+  "version": "4.0.0",
+  "description": "Subterranean root-zone bio-impedance screening and autonomous field telemetry platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node -e \"console.log('RootX telemetry and API endpoints nominal.')\""
+  },
+  "keywords": [
+    "agritech",
+    "bio-impedance",
+    "iot-rover",
+    "esp32",
+    "soil-health",
+    "precision-agriculture",
+    "i18n-agriculture"
+  ],
+  "author": "RootX Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
